@@ -14,7 +14,19 @@ def gem_data():
 # Registrer betaling fra et medlem
 def registrer_betaling():
     navn_input = input("Indtast navn på medlem: ")
-    beløb = float(input("Indtast beløb: "))
+
+    while True:
+        belob_input = (input("Indtast beløb: "))
+        try:
+            belob = float(belob_input)
+            if belob > 0:
+              break
+            else:
+                print("\nInvalid input\n")
+                menu()
+        except ValueError:
+            print("\nInvalid input\n")
+            menu()
 
     # Find eksisterende medlemmer uanset store/små bogstaver
     eksisterende = None
@@ -24,19 +36,19 @@ def registrer_betaling():
             break
 
     if eksisterende:
-        fodboldtur[eksisterende] += beløb
+        fodboldtur[eksisterende] += belob
         print(f"{eksisterende} har nu i alt indbetalt {fodboldtur[eksisterende]} kr.\n")
 
     # Nye medlemmer
     else:
-        fodboldtur[navn_input] = beløb
-        print(f"{navn_input} er tilføjet med indbetaling på {beløb} kr.\n")
+        fodboldtur[navn_input] = belob
+        print(f"{navn_input} er tilføjet med indbetaling på {belob} kr.\n")
 
     gem_data()  # Gem data efter ændring
     menu()
 
 # Udskriv oversigt over alle medlemmer
-def printliste():
+def print_liste():
     print("\n--- Betalingsoversigt ---")
     for navn, betalt in fodboldtur.items():
         mangler = PRIS - betalt
@@ -87,13 +99,16 @@ def menu():
     if valg == '1':
         registrer_betaling()
     elif valg == '2':
-        printliste()
+        print_liste()
     elif valg == '3':
         top3_mangler()
     elif valg == '4':
         nulstil_liste()
     elif valg == '5':
         afslut()
+    else:
+        print("\nInvalid input\n")
+        menu()
 
 # Start programmet
 infile = open(filename,'rb')
